@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equity Trading: A Complete Guide | Financial Markets Documentation</title>
+<meta name="description" content="A complete A-to-Z guide to equity trading, from placing your first order to final settlement. Written for all audiences.">
+<style>
+  /* ================================================================
+     DESIGN TOKENS — Minimal, institutional palette
+     Navy / Slate / Gold on Off-white
+  ================================================================ */
+  :root {
+    --color-bg:          #F8F7F4;
+    --color-surface:     #FFFFFF;
+    --color-border:      #E2E0DB;
+    --color-border-mid:  #C9C7C0;
+    --color-text-primary:#0D1B2A;
+    --color-text-body:   #2C3E50;
+    --color-text-muted:  #6B7280;
+    --color-accent:      #B8966E;
+    --color-accent-light:#F5EFE6;
+    --color-accent-dark: #8B6D4E;
+    --color-navy:        #0D1B2A;
+    --color-navy-mid:    #1A3A5C;
+    --color-navy-light:  #E8EEF5;
+    --color-success:     #2D6A4F;
+    --color-success-bg:  #EAF3ED;
+    --color-warning:     #92400E;
+    --color-warning-bg:  #FEF3C7;
+    --color-danger:      #7F1D1D;
+    --color-danger-bg:   #FEE2E2;
+    --color-info-bg:     #EFF6FF;
+    --color-info:        #1E40AF;
+    --font-display:      Georgia, 'Times New Roman', serif;
+    --font-body:         'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono:         'Courier New', Courier, monospace;
+    --radius-sm:         4px;
+    --radius-md:         8px;
+    --radius-lg:         12px;
+    --shadow-card:       0 1px 4px rgba(13,27,42,0.08);
+  }
+
+  /* ================================================================
+     RESET & BASE
+  ================================================================ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: var(--font-body);
+    background: var(--color-bg);
+    color: var(--color-text-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--color-navy-mid); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; }
+
+  /* ================================================================
+     LAYOUT
+  ================================================================ */
+  .page-wrapper { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+  .content-grid { display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: start; }
+
+  /* ================================================================
+     HEADER / HERO
+  ================================================================ */
+  .site-header {
+    background: var(--color-navy);
+    color: #fff;
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--color-accent);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-brand {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: normal;
+    letter-spacing: 0.04em;
+    color: #fff;
+  }
+  .header-brand span { color: var(--color-accent); }
+  .header-meta { font-size: 0.75rem; color: #9CA3AF; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  .hero {
+    background: var(--color-navy);
+    color: #fff;
+    padding: 64px 24px 56px;
+    border-bottom: 3px solid var(--color-accent);
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: normal;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .hero-title em { color: var(--color-accent); font-style: normal; }
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: #B0BEC5;
+    max-width: 580px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-weight: 500;
+    border: 1px solid;
+  }
+  .badge-org {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    background: transparent;
+  }
+  .badge-audience {
+    color: #9CA3AF;
+    border-color: #374151;
+    background: transparent;
+  }
+
+  /* ================================================================
+     TABLE OF CONTENTS SIDEBAR
+  ================================================================ */
+  .toc-sidebar {
+    position: sticky;
+    top: 72px;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    padding-bottom: 24px;
+  }
+  .toc-sidebar::-webkit-scrollbar { width: 4px; }
+  .toc-sidebar::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 2px; }
+  .toc-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    padding: 16px 0 8px;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 8px;
+  }
+  .toc-list { list-style: none; }
+  .toc-list li { border-bottom: 1px solid var(--color-border); }
+  .toc-list a {
+    display: block;
+    padding: 7px 0 7px 10px;
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+    line-height: 1.4;
+  }
+  .toc-list a:hover,
+  .toc-list a.active {
+    color: var(--color-navy);
+    border-left-color: var(--color-accent);
+    background: var(--color-accent-light);
+    text-decoration: none;
+  }
+  .toc-list .toc-section-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 0 4px 10px;
+    pointer-events: none;
+    border-left: 2px solid transparent;
+  }
+  .progress-bar {
+    height: 3px;
+    background: var(--color-border);
+    border-radius: 2px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--color-accent);
+    border-radius: 2px;
+    transition: width 0.2s ease;
+  }
+
+  /* ================================================================
+     MAIN CONTENT
+  ================================================================ */
+  .main-content { padding: 32px 0; min-width: 0; }
+
+  /* Section anchors */
+  .section {
+    scroll-margin-top: 72px;
+    margin-bottom: 56px;
+  }
+
+  /* Section header */
+  .section-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  h2.section-title {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: normal;
+    color: var(--color-text-primary);
+    line-height: 1.2;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .section-divider {
+    width: 40px;
+    height: 2px;
+    background: var(--color-accent);
+    margin: 12px 0 20px;
+  }
+
+  h3.sub-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: normal;
+    color: var(--color-text-primary);
+    margin: 28px 0 10px;
+    border-left: 3px solid var(--color-accent);
+    padding-left: 12px;
+  }
+
+  p { margin-bottom: 14px; font-size: 0.97rem; }
+  p:last-child { margin-bottom: 0; }
+
+  ul.doc-list, ol.doc-list {
+    margin: 10px 0 14px 20px;
+    font-size: 0.95rem;
+  }
+  ul.doc-list li, ol.doc-list li {
+    margin-bottom: 6px;
+    padding-left: 4px;
+  }
+  ul.doc-list li::marker { color: var(--color-accent); }
+  ol.doc-list li::marker { color: var(--color-accent); font-weight: 600; }
+
+  /* ================================================================
+     CALLOUT BOXES
+  ================================================================ */
+  .callout {
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    margin: 20px 0;
+    font-size: 0.92rem;
+    border-left: 4px solid;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .callout-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .callout-body { flex: 1; }
+  .callout-title { font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+  .callout.info    { background: var(--color-info-bg);    border-color: var(--color-info);    color: var(--color-info); }
+  .callout.success { background: var(--color-success-bg); border-color: var(--color-success); color: var(--color-success); }
+  .callout.warning { background: var(--color-warning-bg); border-color: var(--color-warning); color: var(--color-warning); }
+  .callout.danger  { background: var(--color-danger-bg);  border-color: var(--color-danger);  color: var(--color-danger); }
+  .callout .callout-body p { color: var(--color-text-body); margin-bottom: 6px; font-size: 0.92rem; }
+
+  /* ================================================================
+     TERM / DEFINITION CARDS
+  ================================================================ */
+  .term-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .term-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    cursor: default;
+  }
+  .term-card:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 2px 8px rgba(184,150,110,0.15);
+  }
+  .term-card .term { font-weight: 700; font-size: 0.88rem; color: var(--color-navy); margin-bottom: 4px; }
+  .term-card .def { font-size: 0.84rem; color: var(--color-text-muted); line-height: 1.5; }
+
+  /* ================================================================
+     FLOW PROCESS STEPS
+  ================================================================ */
+  .flow-steps { margin: 20px 0; }
+  .flow-step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 0;
+    position: relative;
+  }
+  .flow-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 44px;
+    bottom: -4px;
+    width: 2px;
+    background: var(--color-border);
+  }
+  .step-number {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--color-navy);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    position: relative;
+    z-index: 1;
+  }
+  .step-body {
+    padding: 8px 0 28px;
+    flex: 1;
+    min-width: 0;
+  }
+  .step-body .step-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--color-text-primary);
+    margin-bottom: 4px;
+  }
+  .step-body p { font-size: 0.9rem; color: var(--color-text-body); margin-bottom: 0; }
+
+  /* ================================================================
+     INTERACTIVE ORDER FLOW DIAGRAM
+  ================================================================ */
+  .order-flow-container {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin: 20px 0;
+    box-shadow: var(--shadow-card);
+  }
+  .flow-diagram-header {
+    background: var(--color-navy);
+    color: #fff;
+    padding: 12px 20px;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+  .flow-diagram-body { padding: 24px; }
+  .flow-nodes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .flow-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex: 1;
+    min-width: 80px;
+  }
+  .flow-node-box {
+    width: 80px;
+    height: 52px;
+    border-radius: var(--radius-md);
+    background: var(--color-navy-light);
+    border: 1.5px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-navy-mid);
+    text-align: center;
+    line-height: 1.3;
+    padding: 6px;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .flow-node.active .flow-node-box {
+    background: var(--color-navy);
+    border-color: var(--color-accent);
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(13,27,42,0.25);
+    transform: translateY(-2px);
+  }
+  .flow-node-label {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    text-align: center;
+    line-height: 1.3;
+    max-width: 90px;
+  }
+  .flow-node.active .flow-node-label { color: var(--color-accent-dark); font-weight: 600; }
+  .flow-arrow {
+    color: var(--color-border-mid);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: -18px;
+  }
+  .flow-detail-panel {
+    background: var(--color-navy-light);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    padding: 16px 20px;
+    min-height: 80px;
+    transition: all 0.2s;
+  }
+  .flow-detail-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--color-navy);
+    margin-bottom: 6px;
+  }
+  .flow-detail-text {
+    font-size: 0.87rem;
+    color: var(--color-text-body);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .flow-detail-tag {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    background: var(--color-accent-light);
+    color: var(--color-accent-dark);
+    border-radius: 3px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid #DEB88A;
+  }
+
+  /* ================================================================
+     COMPARISON TABLE
+  ================================================================ */
+  .doc-table-wrapper {
+    overflow-x: auto;
+    margin: 16px 0;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+  .doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: var(--color-surface);
+    min-width: 500px;
+  }
+  .doc-table thead tr {
+    background: var(--color-navy);
+    color: #fff;
+  }
+  .doc-table thead th {
+    padding: 11px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .doc-table tbody tr:nth-child(even) { background: #FAFAF8; }
+  .doc-table tbody tr:hover { background: var(--color-accent-light); }
+  .doc-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+  }
+  .doc-table td:first-child { font-weight: 600; color: var(--color-navy); }
+  .tag-green { color: var(--color-success); font-weight: 600; }
+  .tag-red   { color: var(--color-danger);  font-weight: 600; }
+  .tag-gold  { color: var(--color-accent-dark); font-weight: 600; }
+
+  /* ================================================================
+     ACCORDION / EXPANDABLE Q&A
+  ================================================================ */
+  .accordion { margin: 12px 0; }
+  .accordion-item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin-bottom: 6px;
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+  .accordion-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 14px 18px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    gap: 12px;
+    transition: background 0.15s;
+  }
+  .accordion-trigger:hover { background: var(--color-navy-light); }
+  .accordion-trigger.open { background: var(--color-navy-light); color: var(--color-navy); }
+  .accordion-icon {
+    font-size: 1rem;
+    color: var(--color-accent);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .accordion-trigger.open .accordion-icon { transform: rotate(45deg); }
+  .accordion-body {
+    display: none;
+    padding: 0 18px 16px;
+    font-size: 0.9rem;
+    color: var(--color-text-body);
+    border-top: 1px solid var(--color-border);
+    background: #FCFBF9;
+    line-height: 1.7;
+  }
+  .accordion-body.open { display: block; }
+  .accordion-body p { margin-top: 12px; margin-bottom: 0; }
+
+  /* ================================================================
+     MINI CALCULATOR WIDGET
+  ================================================================ */
+  .calculator-widget {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin: 20px 0;
+    box-shadow: var(--shadow-card);
+  }
+  .calc-header {
+    background: var(--color-navy);
+    padding: 12px 20px;
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .calc-body { padding: 20px; }
+  .calc-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .calc-field label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 5px;
+  }
+  .calc-field input, .calc-field select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .calc-field input:focus, .calc-field select:focus { border-color: var(--color-navy-mid); }
+  .calc-result {
+    background: var(--color-navy-light);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    border: 1px solid var(--color-border);
+  }
+  .calc-result-item .r-label { font-size: 0.72rem; color: var(--color-text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+  .calc-result-item .r-value { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; color: var(--color-navy); }
+  .r-value.positive { color: var(--color-success); }
+  .r-value.negative { color: var(--color-danger); }
+  .calc-note { font-size: 0.78rem; color: var(--color-text-muted); margin-top: 10px; }
+
+  /* ================================================================
+     TIMELINE
+  ================================================================ */
+  .timeline { margin: 20px 0; }
+  .timeline-item {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 20px;
+    position: relative;
+  }
+  .timeline-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 31px;
+    top: 36px;
+    bottom: 0;
+    width: 1px;
+    background: var(--color-border);
+  }
+  .timeline-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--color-surface);
+    border: 2px solid var(--color-accent);
+    flex-shrink: 0;
+    margin-top: 6px;
+    position: relative;
+    z-index: 1;
+  }
+  .timeline-day {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-accent-dark);
+    background: var(--color-accent-light);
+    border: 1px solid #DEB88A;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 4px;
+    display: inline-block;
+    letter-spacing: 0.04em;
+  }
+  .timeline-content h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    margin-bottom: 4px;
+  }
+  .timeline-content p { font-size: 0.86rem; color: var(--color-text-muted); margin: 0; }
+
+  /* ================================================================
+     ROLE CARDS
+  ================================================================ */
+  .role-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .role-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.15s;
+  }
+  .role-card:hover { border-color: var(--color-accent); }
+  .role-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--color-navy-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    border: 1px solid var(--color-border);
+  }
+  .role-name { font-weight: 700; font-size: 0.88rem; color: var(--color-navy); margin-bottom: 4px; }
+  .role-desc { font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.4; }
+
+  /* ================================================================
+     CODE / FORMULA BLOCK
+  ================================================================ */
+  .formula-block {
+    background: var(--color-navy);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    margin: 14px 0;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: #E5E7EB;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+  .formula-block .comment { color: #6B7280; }
+  .formula-block .val { color: var(--color-accent); }
+  .formula-block .key { color: #93C5FD; }
+
+  /* ================================================================
+     STAT STRIP
+  ================================================================ */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin: 20px 0;
+    border: 1px solid var(--color-border);
+  }
+  .stat-cell {
+    background: var(--color-surface);
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: normal;
+    color: var(--color-navy);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-value em { color: var(--color-accent); font-style: normal; }
+  .stat-label { font-size: 0.75rem; color: var(--color-text-muted); line-height: 1.3; }
+
+  /* ================================================================
+     FOOTER
+  ================================================================ */
+  .site-footer {
+    background: var(--color-navy);
+    color: #6B7280;
+    padding: 32px 24px;
+    margin-top: 40px;
+    font-size: 0.82rem;
+  }
+  .site-footer .footer-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--color-accent);
+    margin-bottom: 4px;
+  }
+  .footer-disclaimer {
+    line-height: 1.6;
+    max-width: 640px;
+  }
+  .footer-disclaimer a { color: var(--color-accent); }
+  .footer-meta { color: #4B5563; margin-top: 8px; border-top: 1px solid #1F2937; padding-top: 12px; font-size: 0.75rem; }
+
+  /* ================================================================
+     RESPONSIVE
+  ================================================================ */
+  @media (max-width: 700px) {
+    .content-grid { grid-template-columns: 1fr; }
+    .toc-sidebar { display: none; }
+    .hero-title { font-size: 1.8rem; }
+    .calc-row { grid-template-columns: 1fr; }
+    .calc-result { grid-template-columns: 1fr 1fr; }
+    .stat-strip { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ================================================================
+     PRINT
+  ================================================================ */
+  @media print {
+    .site-header, .toc-sidebar { display: none; }
+    .content-grid { grid-template-columns: 1fr; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================================================================
+     SITE HEADER
+================================================================ -->
+<header class="site-header" role="banner">
+  <div class="header-inner">
+    <div class="header-brand">Equity Markets </div>
+   
+  </div>
+</header>
+
+<!-- ================================================================
+     HERO
+================================================================ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-inner">
+    
+    <h1 class="hero-title" id="hero-title">
+      How Equity Trading Works:<br>
+      <em>A Complete A-to-Z Guide</em>
+    </h1>
+    <p class="hero-subtitle">
+      From placing your first order to final settlement, this guide walks you through every stage of the equity trading lifecycle. No prior experience in finance required.
+    </p>
+    
+  </div>
+</section>
+
+<!-- ================================================================
+     MAIN LAYOUT
+================================================================ -->
+<div class="page-wrapper">
+  <div class="content-grid">
+
+    <!-- Sidebar TOC -->
+    <aside class="toc-sidebar" aria-label="Table of contents">
+      <div class="toc-label">On This Page</div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <nav>
+        <ul class="toc-list">
+          <li class="toc-section-label">Getting Started</li>
+          <li><a href="#intro" class="toc-link">1. Introduction</a></li>
+          <li><a href="#glossary" class="toc-link">2. Key Terms</a></li>
+          <li><a href="#participants" class="toc-link">3. Market Participants</a></li>
+          <li class="toc-section-label">The Trading Lifecycle</li>
+          <li><a href="#order-types" class="toc-link">4. Order Types</a></li>
+          <li><a href="#order-entry" class="toc-link">5. Placing an Order</a></li>
+          <li><a href="#order-routing" class="toc-link">6. Order Routing</a></li>
+          <li><a href="#matching" class="toc-link">7. Order Matching</a></li>
+          <li><a href="#execution" class="toc-link">8. Trade Execution</a></li>
+          <li><a href="#clearing" class="toc-link">9. Clearing</a></li>
+          <li><a href="#settlement" class="toc-link">10. Settlement (T+2)</a></li>
+          <li class="toc-section-label">Tools and Concepts</li>
+          <li><a href="#cost-calc" class="toc-link">11. Trade Cost Calculator</a></li>
+          <li><a href="#risk" class="toc-link">12. Risk Management</a></li>
+          <li><a href="#regulations" class="toc-link">13. Regulations</a></li>
+          <li><a href="#platforms" class="toc-link">14. Trading Platforms</a></li>
+          <li><a href="#faq" class="toc-link">15. FAQ</a></li>
+          <li><a href="#glossary-full" class="toc-link">16. Full Glossary</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" role="main" id="mainContent">
+
+      <!-- ============================================================
+           SECTION 1 — INTRODUCTION
+      ============================================================ -->
+      <section class="section" id="intro" aria-labelledby="intro-title">
+        <p class="section-eyebrow">Section 1</p>
+        <h2 class="section-title" id="intro-title">Introduction</h2>
+        <div class="section-divider"></div>
+
+        <p>
+          When you hear phrases like "the market is up today" or "Goldman Sachs executed a block trade," you are hearing shorthand for a highly orchestrated process that happens across multiple systems, institutions, and regulations in a matter of milliseconds. This guide demystifies all of it.
+        </p>
+        <p>
+          Equity trading is the process of buying and selling shares (also called stocks or equities) of publicly listed companies. Whether you are a retail investor buying 10 shares of a company through a mobile app, or an institutional portfolio manager at BlackRock executing a $500 million trade, the underlying mechanics are governed by the same lifecycle: order entry, routing, matching, execution, clearing, and settlement.
+        </p>
+
+        <div class="callout info">
+          <div class="callout-icon">&#9432;</div>
+          <div class="callout-body">
+            <div class="callout-title">Who This Guide Is For</div>
+            <p>This document is designed for anyone who wants to understand the full lifecycle of an equity trade. It requires no prior knowledge of finance. Experienced traders will also find the structured reference sections useful.</p>
+          </div>
+        </div>
+
+        <div class="stat-strip" aria-label="Market context statistics">
+          <div class="stat-cell">
+            <div class="stat-value"><em>$</em>28T</div>
+            <div class="stat-label">US equity market capitalisation</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value">12<em>B</em></div>
+            <div class="stat-label">Shares traded daily on US exchanges</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value"><em>64</em>ms</div>
+            <div class="stat-label">Average order execution time</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value">T<em>+2</em></div>
+            <div class="stat-label">Standard settlement cycle</div>
+          </div>
+        </div>
+
+        <p>
+          This guide follows the lifecycle of a single trade from start to finish, building understanding step by step. Each section connects directly to real practices at firms like JPMorgan Chase &amp; Co (investment banking and prime brokerage), NASDAQ (exchange operations), Goldman Sachs (market making and asset management), and BlackRock (institutional investment management).
+        </p>
+      </section>
+
+      <!-- ============================================================
+           SECTION 2 — KEY TERMS
+      ============================================================ -->
+      <section class="section" id="glossary" aria-labelledby="glossary-title">
+        <p class="section-eyebrow">Section 2</p>
+        <h2 class="section-title" id="glossary-title">Key Terms</h2>
+        <div class="section-divider"></div>
+
+        <p>Before going further, here are the essential terms you will encounter throughout this guide. Hover over each card for context.</p>
+
+        <div class="term-grid" role="list">
+          <div class="term-card" role="listitem"><div class="term">Equity / Share / Stock</div><div class="def">A unit of ownership in a company. Owning one share means you own a small fraction of that business and have a claim on its assets and earnings.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Exchange</div><div class="def">A regulated marketplace where buyers and sellers meet to trade securities. Examples: NASDAQ, NYSE, London Stock Exchange.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Broker</div><div class="def">A licensed firm or individual that executes trade orders on behalf of clients. JPMorgan Chase &amp; Co and Goldman Sachs both operate broker-dealer divisions.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Order Book</div><div class="def">A real-time list of all buy and sell orders for a security, organised by price. The exchange maintains this and uses it to match trades.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Bid / Ask</div><div class="def">The bid is the highest price a buyer will pay. The ask is the lowest price a seller will accept. The difference is the spread.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Liquidity</div><div class="def">How easily an asset can be bought or sold without moving its price significantly. Highly traded stocks like Apple have high liquidity.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Market Maker</div><div class="def">A firm (such as Goldman Sachs) that continuously quotes buy and sell prices for a security, providing liquidity to the market.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Clearing</div><div class="def">The process of reconciling orders between transacting parties after a trade is executed. The clearinghouse confirms the details of the trade.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Settlement</div><div class="def">The final transfer of securities from the seller to the buyer and cash from the buyer to the seller. In the US, this happens two business days after the trade (T+2).</div></div>
+          <div class="term-card" role="listitem"><div class="term">Custodian</div><div class="def">An institution (often a bank like JPMorgan Chase &amp; Co) that holds securities on behalf of clients to minimise the risk of loss or theft.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Portfolio Manager</div><div class="def">A professional who manages an investment portfolio on behalf of clients. BlackRock is the world's largest asset manager.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Tick Size</div><div class="def">The minimum price increment at which a security can be quoted and traded. For most US equities, this is $0.01 (one cent).</div></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 3 — MARKET PARTICIPANTS
+      ============================================================ -->
+      <section class="section" id="participants" aria-labelledby="participants-title">
+        <p class="section-eyebrow">Section 3</p>
+        <h2 class="section-title" id="participants-title">Market Participants</h2>
+        <div class="section-divider"></div>
+
+        <p>
+          A functioning equity market relies on several distinct types of participants, each playing a different role. Understanding who is involved helps explain why trades are structured the way they are.
+        </p>
+
+        <div class="role-grid" role="list">
+          <div class="role-card" role="listitem">
+            <div class="role-icon" aria-hidden="true">&#128100;</div>
+            <div class="role-name">Retail Investor</div>
+            <div class="role-desc">An individual buying and selling securities for personal accounts. Typically uses a brokerage app. Represents a large portion of daily volume.</div>
+          </div>
+          <div class="role-card" role="listitem">
+            <div class="role-icon" aria-hidden="true">&#127963;</div>
+            <div class="role-name">Institutional Investor</div>
+            <div class="role-desc">Organisations like BlackRock, pension funds, or insurance companies managing large pools of capital on behalf of many people.</div>
+          </div>
+          <div class="role-card" role="listitem">
+            <div class="role-icon" aria-hidden="true">&#128198;</div>
+            <div class="role-name">Broker-Dealer</div>
+            <div class="role-desc">Firms like JPMorgan Chase &amp; Co that act as an agent on behalf of clients (broker) and also trade using their own capital (dealer).</div>
+          </div>
+          <div class="role-card" role="listitem">
+            <div class="role-icon" aria-hidden="true">&#9878;</div>
+            <div class="role-name">Market Maker</div>
+            <div class="role-desc">Entities (including Goldman Sachs) that continuously provide liquidity by quoting both buy and sell prices and profiting from the bid-ask spread.</div>
+          </div>
+          <div class="role-card" role="listitem">
+            <div class="role-icon" aria-hidden="true">&#128200;</div>
+            <div class="role-name">Exchange</div>
+            <div class="role-desc">NASDAQ, NYSE, and others operate the regulated venues and matching engines where buyers and sellers are brought together.</div>
+          </div>
+          <div class="role-card" role="listitem">
+            <div class="role-icon" aria-hidden="true">&#128274;</div>
+            <div class="role-name">Clearinghouse</div>
+            <div class="role-desc">Acts as the buyer to every seller and seller to every buyer, guaranteeing settlement even if one party defaults. DTCC is the primary US clearinghouse.</div>
+          </div>
+          <div class="role-card" role="listitem">
+            <div class="role-icon" aria-hidden="true">&#127970;</div>
+            <div class="role-name">Custodian</div>
+            <div class="role-desc">Banks (like JPMorgan Chase &amp; Co Custody Services) that hold and safeguard securities on behalf of institutional clients. Required for regulatory compliance.</div>
+          </div>
+          <div class="role-card" role="listitem">
+            <div class="role-icon" aria-hidden="true">&#128202;</div>
+            <div class="role-name">Regulator</div>
+            <div class="role-desc">The SEC (US), FCA (UK), and ESMA (EU) set rules that govern all participants to protect investors and maintain market integrity.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 4 — ORDER TYPES
+      ============================================================ -->
+      <section class="section" id="order-types" aria-labelledby="order-types-title">
+        <p class="section-eyebrow">Section 4</p>
+        <h2 class="section-title" id="order-types-title">Order Types</h2>
+        <div class="section-divider"></div>
+
+        <p>
+          An order is an instruction to buy or sell a security. The type of order you choose determines how, when, and at what price your trade is executed. Choosing the right order type is one of the first skills traders develop.
+        </p>
+
+        <div class="doc-table-wrapper" role="region" aria-label="Order types comparison">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Order Type</th>
+                <th>How It Works</th>
+                <th>Best Used When</th>
+                <th>Price Certainty</th>
+                <th>Execution Speed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Market Order</td>
+                <td>Executes immediately at the best available price</td>
+                <td>You need to trade right now, regardless of the exact price</td>
+                <td class="tag-red">Low</td>
+                <td class="tag-green">Very Fast</td>
+              </tr>
+              <tr>
+                <td>Limit Order</td>
+                <td>Executes only at your specified price or better</td>
+                <td>You want to control the price you pay or receive</td>
+                <td class="tag-green">High</td>
+                <td class="tag-gold">Variable</td>
+              </tr>
+              <tr>
+                <td>Stop Order</td>
+                <td>Becomes a market order when a trigger price is reached</td>
+                <td>Protecting against losses or entering a trend breakout</td>
+                <td class="tag-red">Low</td>
+                <td class="tag-green">Fast (once triggered)</td>
+              </tr>
+              <tr>
+                <td>Stop-Limit Order</td>
+                <td>Becomes a limit order when a trigger price is reached</td>
+                <td>You want protection but also price control</td>
+                <td class="tag-gold">Medium</td>
+                <td class="tag-gold">Moderate</td>
+              </tr>
+              <tr>
+                <td>Iceberg Order</td>
+                <td>Shows only part of the total order size to the market</td>
+                <td>Large institutional trades (BlackRock, JPMorgan Chase &amp; Co) to avoid moving the price</td>
+                <td class="tag-green">High</td>
+                <td class="tag-gold">Moderate</td>
+              </tr>
+              <tr>
+                <td>TWAP Order</td>
+                <td>Splits the order into equal parts executed over a time window</td>
+                <td>Institutional execution algorithms to minimise market impact</td>
+                <td class="tag-gold">Medium</td>
+                <td class="tag-gold">Scheduled</td>
+              </tr>
+              <tr>
+                <td>VWAP Order</td>
+                <td>Targets execution at the day's volume-weighted average price</td>
+                <td>Benchmarking execution quality, widely used by asset managers</td>
+                <td class="tag-gold">Medium</td>
+                <td class="tag-gold">Scheduled</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout success">
+          <div class="callout-icon">&#10003;</div>
+          <div class="callout-body">
+            <div class="callout-title">Beginner Tip: Which Order to Start With</div>
+            <p>For new traders, a limit order is generally preferred. It guarantees you will not pay more than a price you are comfortable with. Market orders are simpler but carry the risk of "slippage," where you end up paying more than expected in fast-moving markets.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 5 — PLACING AN ORDER
+      ============================================================ -->
+      <section class="section" id="order-entry" aria-labelledby="order-entry-title">
+        <p class="section-eyebrow">Section 5</p>
+        <h2 class="section-title" id="order-entry-title">Placing an Order</h2>
+        <div class="section-divider"></div>
+
+        <p>
+          Placing a trade begins with you sending an order instruction. Whether through a mobile app, a web platform, or a direct-access trading terminal, every order contains the same core information.
+        </p>
+
+        <h3 class="sub-title">Required Order Fields</h3>
+
+        <div class="flow-steps" role="list" aria-label="Required order fields">
+          <div class="flow-step" role="listitem">
+            <div class="step-number">1</div>
+            <div class="step-body">
+              <div class="step-title">Security Identifier (Ticker Symbol)</div>
+              <p>You must specify which security you want to trade. In the US, this is the ticker symbol (e.g., AAPL for Apple Inc., MSFT for Microsoft). On NASDAQ, every listed security has a unique 4-letter symbol.</p>
+            </div>
+          </div>
+          <div class="flow-step" role="listitem">
+            <div class="step-number">2</div>
+            <div class="step-body">
+              <div class="step-title">Direction: Buy or Sell</div>
+              <p>Are you purchasing shares (going long) or selling shares you already hold? Short selling, which is selling shares you have borrowed, also follows the same flow but involves additional margin requirements.</p>
+            </div>
+          </div>
+          <div class="flow-step" role="listitem">
+            <div class="step-number">3</div>
+            <div class="step-body">
+              <div class="step-title">Quantity</div>
+              <p>The number of shares. Retail investors typically trade in "round lots" of 100 shares or "odd lots" of fewer than 100. Institutional traders may place single orders for millions of shares.</p>
+            </div>
+          </div>
+          <div class="flow-step" role="listitem">
+            <div class="step-number">4</div>
+            <div class="step-body">
+              <div class="step-title">Order Type</div>
+              <p>Market, limit, stop, or one of the algorithmic types described in Section 4. This determines the price conditions under which your order will execute.</p>
+            </div>
+          </div>
+          <div class="flow-step" role="listitem">
+            <div class="step-number">5</div>
+            <div class="step-body">
+              <div class="step-title">Time in Force</div>
+              <p>How long should the order remain active if it is not immediately filled? Options include: Day (expires at market close), Good Till Cancelled (GTC), Immediate or Cancel (IOC), and Fill or Kill (FOK).</p>
+            </div>
+          </div>
+          <div class="flow-step" role="listitem">
+            <div class="step-number">6</div>
+            <div class="step-body">
+              <div class="step-title">Account and Authorisation</div>
+              <p>The order must be associated with a verified brokerage account. Regulatory Know Your Customer (KYC) checks must have been completed. For institutional traders, order authorisation often requires dual sign-off controls.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout warning">
+          <div class="callout-icon">&#9888;</div>
+          <div class="callout-body">
+            <div class="callout-title">Pre-Trade Checks</div>
+            <p>Before an order leaves your broker's system, automated pre-trade risk checks are performed. These verify that you have sufficient funds or shares, that the order does not exceed regulatory position limits, and that the security is not subject to a trading halt. JPMorgan Chase &amp; Co and Goldman Sachs operate some of the most sophisticated pre-trade risk frameworks in the industry.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 6 — ORDER ROUTING
+      ============================================================ -->
+      <section class="section" id="order-routing" aria-labelledby="order-routing-title">
+        <p class="section-eyebrow">Section 6</p>
+        <h2 class="section-title" id="order-routing-title">Order Routing</h2>
+        <div class="section-divider"></div>
+
+        <p>
+          Once your order passes pre-trade checks, it is routed to a venue for execution. This is not as simple as "sending it to the stock exchange." Brokers choose between multiple venues based on rules about best execution.
+        </p>
+
+        <h3 class="sub-title">Where Orders Can Go</h3>
+
+        <div class="doc-table-wrapper" role="region" aria-label="Order routing destinations">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Venue Type</th>
+                <th>Description</th>
+                <th>Examples</th>
+                <th>Typical Users</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>National Exchange</td>
+                <td>Fully regulated public exchange with strict listing standards and a transparent order book</td>
+                <td>NASDAQ, NYSE</td>
+                <td>All participant types</td>
+              </tr>
+              <tr>
+                <td>Dark Pool</td>
+                <td>Private trading venues where orders are not visible to the public until after execution, reducing market impact</td>
+                <td>Goldman Sachs Sigma X, JPMorgan Chase &amp; Co X (internal)</td>
+                <td>Institutional investors</td>
+              </tr>
+              <tr>
+                <td>Electronic Communication Network (ECN)</td>
+                <td>Automated systems that match buy and sell orders electronically without a traditional specialist or market maker</td>
+                <td>ARCA, EDGX, BATS</td>
+                <td>Active traders, algorithms</td>
+              </tr>
+              <tr>
+                <td>Internalisation</td>
+                <td>A broker executes client orders against its own inventory or another client's order, rather than sending to an exchange</td>
+                <td>Broker proprietary desks</td>
+                <td>Retail flow, broker-dealers</td>
+              </tr>
+              <tr>
+                <td>Over the Counter (OTC)</td>
+                <td>Direct bilateral trades negotiated between two parties without going through an exchange</td>
+                <td>Institutional block trades</td>
+                <td>Large institutional trades</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-title">Best Execution Obligation</h3>
+        <p>
+          Regulators require brokers to achieve the "best execution" for clients. In the US, this is governed by SEC Rule 611 (the Order Protection Rule). In the UK and EU, it falls under MiFID II. This does not simply mean the best price; it considers speed, likelihood of execution, total cost, and the nature of the order. Brokers are required to review and document their routing decisions regularly.
+        </p>
+
+        <div class="callout info">
+          <div class="callout-icon">&#9432;</div>
+          <div class="callout-body">
+            <div class="callout-title">Payment for Order Flow (PFOF)</div>
+            <p>Some retail brokers receive payments from market makers in exchange for routing their customers' orders to those market makers. This practice (called payment for order flow) is legal in the US but controversial, and is banned in the UK and EU. The SEC has been actively scrutinising this practice. Always understand how your broker routes orders.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 7 — ORDER MATCHING
+      ============================================================ -->
+      <section class="section" id="matching" aria-labelledby="matching-title">
+        <p class="section-eyebrow">Section 7</p>
+        <h2 class="section-title" id="matching-title">Order Matching</h2>
+        <div class="section-divider"></div>
+
+        <p>
+          The matching engine is the core technology of any exchange. NASDAQ operates one of the fastest matching engines in the world, capable of processing millions of messages per second. Here is how orders are brought together.
+        </p>
+
+        <h3 class="sub-title">The Order Book Explained</h3>
+
+        <p>The order book is a live, dynamic record of all outstanding buy and sell orders for a security, ranked by price. Below is a simplified snapshot of what a real order book looks like:</p>
+
+        <div class="doc-table-wrapper" role="region" aria-label="Sample order book">
+          <table class="doc-table" style="max-width:480px">
+            <thead>
+              <tr>
+                <th style="background:#7F1D1D">Sell Size (Qty)</th>
+                <th style="background:#7F1D1D">Ask Price</th>
+                <th style="background:#1A3A5C">Bid Price</th>
+                <th style="background:#1A3A5C">Buy Size (Qty)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="text-align:right">800</td><td style="color:var(--color-danger);font-weight:700">$153.46</td><td></td><td></td></tr>
+              <tr><td style="text-align:right">1,200</td><td style="color:var(--color-danger);font-weight:700">$153.44</td><td></td><td></td></tr>
+              <tr><td style="text-align:right">500</td><td style="color:var(--color-danger);font-weight:700">$153.42</td><td></td><td></td></tr>
+              <tr style="background:#F0F9FF"><td></td><td colspan="2" style="text-align:center;font-size:0.75rem;color:var(--color-text-muted);letter-spacing:0.06em">SPREAD: $0.02</td><td></td></tr>
+              <tr><td></td><td></td><td style="color:var(--color-success);font-weight:700">$153.40</td><td>2,000</td></tr>
+              <tr><td></td><td></td><td style="color:var(--color-success);font-weight:700">$153.38</td><td>1,500</td></tr>
+              <tr><td></td><td></td><td style="color:var(--color-success);font-weight:700">$153.36</td><td>900</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-title">Matching Priority: Price-Time</h3>
+        <p>
+          NASDAQ and most exchanges use a Price-Time Priority matching algorithm. This means orders are matched first by the best price (highest bid / lowest ask), and then, if prices are equal, by time of arrival (the older order is matched first). This creates a fair, predictable system that rewards competitive pricing and responsiveness.
+        </p>
+
+        <div class="callout success">
+          <div class="callout-icon">&#10003;</div>
+          <div class="callout-body">
+            <div class="callout-title">A Trade Is Born</div>
+            <p>A trade occurs the moment a buy order's limit price is equal to or higher than a sell order's limit price. At that point, the matching engine confirms the trade, recording the price, quantity, time, and counterparty details. This confirmation is called a "fill" or "execution report."</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 8 — INTERACTIVE ORDER FLOW
+      ============================================================ -->
+      <section class="section" id="execution" aria-labelledby="execution-title">
+        <p class="section-eyebrow">Section 8</p>
+        <h2 class="section-title" id="execution-title">Trade Execution: The Full Flow</h2>
+        <div class="section-divider"></div>
+
+        <p>
+          Trade execution is the moment an order is confirmed as a completed transaction. The journey from your click to confirmed execution involves multiple systems and milliseconds of coordinated processing. Select each stage below to understand what happens at that point.
+        </p>
+
+        <!-- Interactive Flow Diagram -->
+        <div class="order-flow-container" role="region" aria-label="Interactive order flow diagram">
+          <div class="flow-diagram-header">Interactive Order Flow &mdash; Click Any Stage to Learn More</div>
+          <div class="flow-diagram-body">
+            <div class="flow-nodes" role="list" aria-label="Order flow stages">
+              <div class="flow-node active" role="listitem button" tabindex="0" data-step="0" aria-pressed="true" onclick="selectStep(0)" onkeydown="if(event.key==='Enter'){selectStep(0)}">
+                <div class="flow-node-box">Order<br>Entry</div>
+                <div class="flow-node-label">Client submits order</div>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">&#8250;</div>
+              <div class="flow-node" role="listitem button" tabindex="0" data-step="1" onclick="selectStep(1)" onkeydown="if(event.key==='Enter'){selectStep(1)}">
+                <div class="flow-node-box">Risk<br>Check</div>
+                <div class="flow-node-label">Pre-trade validation</div>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">&#8250;</div>
+              <div class="flow-node" role="listitem button" tabindex="0" data-step="2" onclick="selectStep(2)" onkeydown="if(event.key==='Enter'){selectStep(2)}">
+                <div class="flow-node-box">Smart<br>Routing</div>
+                <div class="flow-node-label">Best venue selection</div>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">&#8250;</div>
+              <div class="flow-node" role="listitem button" tabindex="0" data-step="3" onclick="selectStep(3)" onkeydown="if(event.key==='Enter'){selectStep(3)}">
+                <div class="flow-node-box">Matching<br>Engine</div>
+                <div class="flow-node-label">Exchange processes order</div>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">&#8250;</div>
+              <div class="flow-node" role="listitem button" tabindex="0" data-step="4" onclick="selectStep(4)" onkeydown="if(event.key==='Enter'){selectStep(4)}">
+                <div class="flow-node-box">Fill<br>Report</div>
+                <div class="flow-node-label">Execution confirmed</div>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">&#8250;</div>
+              <div class="flow-node" role="listitem button" tabindex="0" data-step="5" onclick="selectStep(5)" onkeydown="if(event.key==='Enter'){selectStep(5)}">
+                <div class="flow-node-box">Post-Trade<br>Reporting</div>
+                <div class="flow-node-label">Regulatory notification</div>
+              </div>
+            </div>
+            <div class="flow-detail-panel" role="region" aria-live="polite" id="flowDetail">
+              <div class="flow-detail-title" id="flowDetailTitle">Stage 1: Order Entry</div>
+              <p class="flow-detail-text" id="flowDetailText">The process begins when you submit your order through a trading platform. This can be a retail app (e.g., Charles Schwab), an institutional order management system (OMS) used by BlackRock, or a direct market access (DMA) terminal used by professional traders. The order is timestamped and assigned a unique order ID at this stage.</p>
+              <span class="flow-detail-tag" id="flowDetailTag">Milliseconds: 0 ms</span>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          const flowSteps = [
+            {
+              title: "Stage 1: Order Entry",
+              text: "The process begins when you submit your order through a trading platform. This can be a retail app (e.g., Charles Schwab), an institutional order management system (OMS) used by BlackRock, or a direct market access (DMA) terminal used by professional traders. The order is timestamped and assigned a unique order ID at this stage.",
+              tag: "Milliseconds: 0 ms"
+            },
+            {
+              title: "Stage 2: Pre-Trade Risk Check",
+              text: "Before the order is sent anywhere, the broker's risk engine validates it in under 1 millisecond. Checks include: sufficient funds or available shares, position limits, regulatory restrictions (e.g., short sale restrictions), credit limits, and any firm-level risk controls. JPMorgan Chase & Co's risk management systems process billions of these checks daily across all asset classes.",
+              tag: "Milliseconds: 0.5-1 ms"
+            },
+            {
+              title: "Stage 3: Smart Order Routing",
+              text: "A Smart Order Router (SOR) analyses multiple venues simultaneously to find the best execution destination. It considers current bid/ask prices across NASDAQ, NYSE, dark pools, and ECNs, factoring in order size, liquidity depth, and fee structures. Large brokers like Goldman Sachs have built proprietary SOR technology worth hundreds of millions in investment.",
+              tag: "Milliseconds: 1-3 ms"
+            },
+            {
+              title: "Stage 4: Matching Engine",
+              text: "The order arrives at the selected exchange (e.g., NASDAQ). NASDAQ's matching engine operates at speeds below 100 microseconds. The engine scans the order book for a counterparty whose price and quantity match. If no match exists yet, the order rests in the order book until one is found or the time-in-force condition expires.",
+              tag: "Milliseconds: 3-10 ms"
+            },
+            {
+              title: "Stage 5: Execution Fill Report",
+              text: "Once matched, the exchange generates an execution report, which travels back to your broker and then to you. This report contains the executed price, quantity, timestamp, venue, and counterparty reference. For partial fills (when only some of your quantity is executed), you receive multiple fill reports. Your account balance updates in real time.",
+              tag: "Milliseconds: 10-20 ms"
+            },
+            {
+              title: "Stage 6: Post-Trade Reporting",
+              text: "Executed trades are reported to regulators within strict time windows. In the US, broker-dealers must report trades to FINRA's Trade Reporting Facility (TRF) within 10 seconds of execution. In the EU under MiFID II, reporting must be near real-time. Large asset managers like BlackRock also feed trade data into their internal compliance, attribution, and risk systems immediately after execution.",
+              tag: "Seconds: within 10 seconds"
+            }
+          ];
+
+          function selectStep(idx) {
+            document.querySelectorAll('.flow-node').forEach((node, i) => {
+              node.classList.toggle('active', i === idx);
+              node.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+            });
+            const step = flowSteps[idx];
+            document.getElementById('flowDetailTitle').textContent = step.title;
+            document.getElementById('flowDetailText').textContent = step.text;
+            document.getElementById('flowDetailTag').textContent = step.tag;
+          }
+        </script>
+      </section>
+
+      <!-- ============================================================
+           SECTION 9 — CLEARING
+      ============================================================ -->
+      <section class="section" id="clearing" aria-labelledby="clearing-title">
+        <p class="section-eyebrow">Section 9</p>
+        <h2 class="section-title" id="clearing-title">Clearing</h2>
+        <div class="section-divider"></div>
+
+        <p>
+          After a trade is executed, it enters the clearing process. Clearing is the step that ensures both parties to a trade have committed to and confirmed the terms before final settlement occurs. Think of it as the verification and guarantee phase.
+        </p>
+
+        <h3 class="sub-title">What Clearing Does</h3>
+
+        <div class="flow-steps" role="list">
+          <div class="flow-step" role="listitem">
+            <div class="step-number">A</div>
+            <div class="step-body">
+              <div class="step-title">Trade Matching and Confirmation</div>
+              <p>After execution, the clearinghouse (in the US, primarily the DTCC through its subsidiary NSCC) receives trade details from both the buyer's and seller's broker. It compares these to ensure they match exactly in price, quantity, and security.</p>
+            </div>
+          </div>
+          <div class="flow-step" role="listitem">
+            <div class="step-number">B</div>
+            <div class="step-body">
+              <div class="step-title">Novation: The Clearinghouse Steps In</div>
+              <p>The clearinghouse replaces both original counterparties, becoming the buyer to every seller and the seller to every buyer. This legal process is called novation. It eliminates counterparty risk entirely: even if one firm defaults before settlement, the clearinghouse guarantees the trade will still complete.</p>
+            </div>
+          </div>
+          <div class="flow-step" role="listitem">
+            <div class="step-number">C</div>
+            <div class="step-body">
+              <div class="step-title">Margin and Collateral Requirements</div>
+              <p>To protect against default risk, the clearinghouse collects margin (a financial deposit) from clearing members. This margin is calculated daily based on the size and risk profile of each firm's open positions. JPMorgan Chase &amp; Co, Goldman Sachs, and other major broker-dealers are all clearing members who post and receive margin daily.</p>
+            </div>
+          </div>
+          <div class="flow-step" role="listitem">
+            <div class="step-number">D</div>
+            <div class="step-body">
+              <div class="step-title">Netting</div>
+              <p>Rather than settling every trade individually, the clearinghouse nets all buy and sell obligations across a firm's entire day of trading. If Goldman Sachs bought 1 million AAPL shares and sold 800,000 AAPL shares in various trades throughout the day, only the net 200,000 share purchase needs to settle. This dramatically reduces the volume and cost of settlement.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout info">
+          <div class="callout-icon">&#9432;</div>
+          <div class="callout-body">
+            <div class="callout-title">The DTCC: America's Clearing Backbone</div>
+            <p>The Depository Trust and Clearing Corporation (DTCC) processes the vast majority of US securities transactions. In 2023, DTCC cleared transactions with a gross value exceeding $2.5 quadrillion. This systemic importance means DTCC is considered a systemically important financial market utility (SIFMU) and is subject to the highest levels of regulatory oversight.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 10 — SETTLEMENT
+      ============================================================ -->
+      <section class="section" id="settlement" aria-labelledby="settlement-title">
+        <p class="section-eyebrow">Section 10</p>
+        <h2 class="section-title" id="settlement-title">Settlement (T+2 Standard)</h2>
+        <div class="section-divider"></div>
+
+        <p>
+          Settlement is the final step in the trade lifecycle. This is when ownership of the shares legally transfers from the seller to the buyer, and the cash moves from the buyer to the seller. In the United States, most equity trades settle on a T+2 basis, meaning two business days after the trade date.
+        </p>
+
+        <h3 class="sub-title">The Settlement Timeline</h3>
+
+        <div class="timeline" role="list" aria-label="Settlement timeline">
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-day">Trade Date (T)</span>
+              <h4>Trade Executed and Confirmed</h4>
+              <p>Your order executes on the exchange. You receive a fill report. Post-trade reporting begins. The trade is submitted to the clearinghouse.</p>
+            </div>
+          </div>
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-day">T+0 (Evening)</span>
+              <h4>Clearing and Matching</h4>
+              <p>The NSCC (DTCC's subsidiary) confirms the trade details from both parties, performs netting across all trades, and calculates net settlement obligations for each clearing member.</p>
+            </div>
+          </div>
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-day">T+1 (First Business Day)</span>
+              <h4>Preparation and Affirmation</h4>
+              <p>Institutional investors (like BlackRock) confirm and affirm trade details through their custodian banks (like JPMorgan Chase &amp; Co Custody Services). Any discrepancies are resolved. Margin calls are settled between clearing members and the clearinghouse.</p>
+            </div>
+          </div>
+          <div class="timeline-item" role="listitem">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-day">T+2 (Settlement Date)</span>
+              <h4>Final Transfer of Securities and Cash</h4>
+              <p>The DTC (Depository Trust Company) electronically transfers the shares from the seller's account to the buyer's account on its books. Simultaneously, cash moves in the opposite direction through Fedwire or CHIPS. Legal ownership officially changes hands. Both parties' custodians update their records.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout warning">
+          <div class="callout-icon">&#9888;</div>
+          <div class="callout-body">
+            <div class="callout-title">The Move Toward T+1 Settlement</div>
+            <p>The US moved to mandatory T+1 settlement in May 2024 for most equities, bringing the settlement cycle down from T+2 to one business day. This shortens counterparty risk exposure and reduces collateral requirements. The EU and UK are expected to follow. This represents the biggest change to US settlement cycles in decades.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 11 — TRADE COST CALCULATOR
+      ============================================================ -->
+      <section class="section" id="cost-calc" aria-labelledby="calc-title">
+        <p class="section-eyebrow">Section 11</p>
+        <h2 class="section-title" id="calc-title">Trade Cost Calculator</h2>
+        <div class="section-divider"></div>
+
+        <p>
+          Every trade has a total cost beyond just the share price. Use this interactive calculator to understand the real cost of an equity trade, including commissions, exchange fees, and the bid-ask spread impact.
+        </p>
+
+        <div class="calculator-widget" role="region" aria-label="Trade cost calculator">
+          <div class="calc-header">Trade Cost Estimator</div>
+          <div class="calc-body">
+            <div class="calc-row">
+              <div class="calc-field">
+                <label for="calcShares">Number of Shares</label>
+                <input type="number" id="calcShares" value="100" min="1" oninput="calcTrade()">
+              </div>
+              <div class="calc-field">
+                <label for="calcPrice">Share Price (USD)</label>
+                <input type="number" id="calcPrice" value="153.40" step="0.01" min="0.01" oninput="calcTrade()">
+              </div>
+            </div>
+            <div class="calc-row">
+              <div class="calc-field">
+                <label for="calcComm">Commission ($)</label>
+                <input type="number" id="calcComm" value="0.00" step="0.01" min="0" oninput="calcTrade()">
+              </div>
+              <div class="calc-field">
+                <label for="calcSpread">Bid-Ask Spread ($)</label>
+                <input type="number" id="calcSpread" value="0.02" step="0.01" min="0" oninput="calcTrade()">
+              </div>
+            </div>
+            <div class="calc-row">
+              <div class="calc-field">
+                <label for="calcExFee">Exchange Fee Rate (bps)</label>
+                <input type="number" id="calcExFee" value="0.3" step="0.1" min="0" oninput="calcTrade()">
+              </div>
+              <div class="calc-field">
+                <label for="calcSecFee">SEC Fee (per $1M, USD)</label>
+                <input type="number" id="calcSecFee" value="27.80" step="0.01" min="0" oninput="calcTrade()">
+              </div>
+            </div>
+            <div class="calc-result" role="region" aria-live="polite" aria-label="Cost breakdown">
+              <div class="calc-result-item">
+                <div class="r-label">Trade Value</div>
+                <div class="r-value" id="rTradeValue">$15,340.00</div>
+              </div>
+              <div class="calc-result-item">
+                <div class="r-label">Total Cost</div>
+                <div class="r-value" id="rTotalCost">$15,346.45</div>
+              </div>
+              <div class="calc-result-item">
+                <div class="r-label">Cost as % of Trade</div>
+                <div class="r-value" id="rCostPct">0.042%</div>
+              </div>
+            </div>
+            <p class="calc-note" id="calcBreakdown">Breakdown: Trade value $15,340.00 | Spread cost $1.00 | Exchange fee $0.46 | Commission $0.00 | SEC fee $0.43</p>
+          </div>
+        </div>
+
+        <script>
+          function calcTrade() {
+            const shares = parseFloat(document.getElementById('calcShares').value) || 0;
+            const price  = parseFloat(document.getElementById('calcPrice').value) || 0;
+            const comm   = parseFloat(document.getElementById('calcComm').value) || 0;
+            const spread = parseFloat(document.getElementById('calcSpread').value) || 0;
+            const exFeeRate = parseFloat(document.getElementById('calcExFee').value) || 0;
+            const secFeeRate = parseFloat(document.getElementById('calcSecFee').value) || 0;
+
+            const tradeValue = shares * price;
+            const spreadCost = (spread / 2) * shares;
+            const exFee = tradeValue * (exFeeRate / 10000);
+            const secFee = (tradeValue / 1000000) * secFeeRate;
+            const totalCost = tradeValue + spreadCost + exFee + comm + secFee;
+            const costPct = tradeValue > 0 ? ((totalCost - tradeValue) / tradeValue) * 100 : 0;
+
+            function fmt(n) { return '$' + n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+
+            document.getElementById('rTradeValue').textContent = fmt(tradeValue);
+            document.getElementById('rTotalCost').textContent = fmt(totalCost);
+            document.getElementById('rCostPct').textContent = costPct.toFixed(4) + '%';
+            document.getElementById('calcBreakdown').textContent =
+              'Breakdown: Trade value ' + fmt(tradeValue) +
+              ' | Spread cost ' + fmt(spreadCost) +
+              ' | Exchange fee ' + fmt(exFee) +
+              ' | Commission ' + fmt(comm) +
+              ' | SEC fee ' + fmt(secFee);
+          }
+          calcTrade();
+        </script>
+      </section>
+
+      <!-- ============================================================
+           SECTION 12 — RISK MANAGEMENT
+      ============================================================ -->
+      <section class="section" id="risk" aria-labelledby="risk-title">
+        <p class="section-eyebrow">Section 12</p>
+        <h2 class="section-title" id="risk-title">Risk Management</h2>
+        <div class="section-divider"></div>
+
+        <p>
+          Risk is inherent to trading. Understanding and managing it is what separates disciplined participants from those who suffer unnecessary losses. Both retail investors and institutions like BlackRock and JPMorgan Chase &amp; Co employ risk frameworks, though at very different scales.
+        </p>
+
+        <h3 class="sub-title">Types of Risk in Equity Trading</h3>
+
+        <div class="accordion" role="list" aria-label="Risk types">
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              Market Risk (Systematic Risk)
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>Market risk is the risk that the entire market moves against your position. A stock market downturn, geopolitical event, or macroeconomic shock can cause virtually all equities to fall simultaneously. This risk cannot be diversified away by holding more stocks. BlackRock and institutional investors measure market risk using Value-at-Risk (VaR) models and stress testing.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              Idiosyncratic Risk (Specific Risk)
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>This is risk specific to a single company or sector. A company might report disappointing earnings, lose a major contract, face a lawsuit, or see its CEO resign suddenly. This type of risk can be reduced through diversification: if you hold many stocks, the poor performance of one has less impact on the overall portfolio.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              Liquidity Risk
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>Liquidity risk is the risk that you cannot exit a position quickly enough at a fair price. Highly liquid stocks (Apple, Microsoft) have tight spreads and deep order books. Small-cap stocks or emerging market equities may be thinly traded, meaning large orders can move the price significantly. Institutional traders at Goldman Sachs must carefully manage liquidity risk when executing large orders.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              Counterparty Risk
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>This is the risk that the other party in a trade fails to deliver on their obligation. In exchange-traded equities, counterparty risk is almost entirely eliminated because the clearinghouse (DTCC) steps in as the central counterparty. This is one of the key reasons centralised clearing was mandated after the 2008 financial crisis.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              Operational Risk
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>Operational risk covers losses from system failures, human errors, or fraud. This includes a broker accidentally entering the wrong quantity (a "fat finger error"), a technology outage at a critical moment, or a cyberattack. The Knight Capital incident in 2012, where a software bug caused $440 million in losses in 45 minutes, is the most cited example in trading history.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              Concentration Risk
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>Holding too large a position in a single stock or sector creates concentration risk. Regulators, custodians, and risk managers at firms like JPMorgan Chase &amp; Co monitor concentration limits and can require positions to be reduced if they exceed defined thresholds. For retail investors, a simple rule of thumb is that no single stock should represent more than 5-10% of a portfolio.</p>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          function toggleAccordion(btn) {
+            const body = btn.nextElementSibling;
+            const isOpen = body.classList.contains('open');
+            document.querySelectorAll('.accordion-body.open').forEach(b => {
+              b.classList.remove('open');
+              b.previousElementSibling.classList.remove('open');
+              b.previousElementSibling.setAttribute('aria-expanded', 'false');
+            });
+            if (!isOpen) {
+              body.classList.add('open');
+              btn.classList.add('open');
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          }
+        </script>
+
+        
+      </section>
+
+      <!-- ============================================================
+           SECTION 13 — REGULATIONS
+      ============================================================ -->
+      <section class="section" id="regulations" aria-labelledby="regulations-title">
+        <p class="section-eyebrow">Section 13</p>
+        <h2 class="section-title" id="regulations-title">Regulations and Compliance</h2>
+        <div class="section-divider"></div>
+
+        <p>
+          Equity markets operate within a strict regulatory framework designed to protect investors, maintain fair markets, and prevent systemic risk. Understanding the key regulations is essential for anyone operating in this space.
+        </p>
+
+        <div class="doc-table-wrapper" role="region" aria-label="Key market regulations">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Regulation</th>
+                <th>Jurisdiction</th>
+                <th>What It Governs</th>
+                <th>Relevance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>SEC Regulation NMS</td>
+                <td>United States</td>
+                <td>National Market System: order protection, access, sub-penny pricing, and market data rules for equities</td>
+                <td>Governs how NASDAQ and all US exchanges handle and display orders</td>
+              </tr>
+              <tr>
+                <td>Dodd-Frank Act</td>
+                <td>United States</td>
+                <td>Post-2008 financial reform: mandatory central clearing, higher capital requirements, derivatives reporting</td>
+                <td>Directly affects how JPMorgan Chase &amp; Co and Goldman Sachs hold capital and trade OTC derivatives</td>
+              </tr>
+              <tr>
+                <td>MiFID II</td>
+                <td>European Union</td>
+                <td>Markets in Financial Instruments Directive: best execution, transparency, research unbundling, transaction reporting</td>
+                <td>All EU-based operations of major firms including BlackRock's European funds must comply</td>
+              </tr>
+              <tr>
+                <td>SEC Rule 10b-5</td>
+                <td>United States</td>
+                <td>Prohibits fraud and misrepresentation in connection with the purchase or sale of securities, including insider trading</td>
+                <td>Applies to every market participant without exception</td>
+              </tr>
+              <tr>
+                <td>Volcker Rule</td>
+                <td>United States</td>
+                <td>Restricts banks from proprietary trading and limits their investment in hedge funds and private equity</td>
+                <td>Changed how Goldman Sachs and JPMorgan Chase &amp; Co structure their trading desks</td>
+              </tr>
+              <tr>
+                <td>Regulation SHO</td>
+                <td>United States</td>
+                <td>Governs short selling: locate requirements, close-out requirements, and threshold securities</td>
+                <td>Affects any participant engaging in short selling of US equities</td>
+              </tr>
+              <tr>
+                <td>Basel III / IV</td>
+                <td>Global</td>
+                <td>Bank capital adequacy, stress testing, and liquidity requirements for internationally active banks</td>
+                <td>Shapes the balance sheets and risk capacity of JPMorgan Chase &amp; Co, Goldman Sachs, and other global banks</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout danger">
+          <div class="callout-icon">&#9888;</div>
+          <div class="callout-body">
+            <div class="callout-title">Insider Trading: A Serious Criminal Offence</div>
+            <p>Trading on material non-public information (MNPI) is illegal in virtually every regulated market. This applies to everyone: employees of listed companies, investment bankers who learn about upcoming mergers, and even family members who receive tips. The SEC actively investigates and prosecutes insider trading. Penalties include imprisonment of up to 20 years and fines up to three times the profits gained.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 14 — TRADING PLATFORMS
+      ============================================================ -->
+      <section class="section" id="platforms" aria-labelledby="platforms-title">
+        <p class="section-eyebrow">Section 14</p>
+        <h2 class="section-title" id="platforms-title">Trading Platforms and Technology</h2>
+        <div class="section-divider"></div>
+
+        <p>
+          The technology layer of equity trading has transformed the industry over the past 30 years. Understanding the main categories of trading technology helps you navigate the ecosystem, whether you are a retail investor or an institutional professional.
+        </p>
+
+        <h3 class="sub-title">Retail vs. Institutional Technology</h3>
+
+        <div class="doc-table-wrapper" role="region" aria-label="Platform comparison">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Platform Type</th>
+                <th>Target User</th>
+                <th>Key Features</th>
+                <th>Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Retail Brokerage App</td>
+                <td>Individual investors</td>
+                <td>Simple order entry, portfolio view, basic charting, commission-free trading</td>
+                <td>Robinhood, Charles Schwab, Fidelity, TD Ameritrade</td>
+              </tr>
+              <tr>
+                <td>Direct Market Access (DMA) Platform</td>
+                <td>Active retail and professional traders</td>
+                <td>Direct connection to exchange order books, full Level 2 data, advanced charting, algorithmic tools</td>
+                <td>Interactive Brokers TWS, Bloomberg EMSX, Fidessa</td>
+              </tr>
+              <tr>
+                <td>Order Management System (OMS)</td>
+                <td>Institutional investment managers</td>
+                <td>Manage thousands of orders across multiple portfolios, compliance checks, allocation, FIX protocol connectivity</td>
+                <td>Charles River (used by many BlackRock-scale firms), Aladdin (BlackRock's proprietary system), Flextrade</td>
+              </tr>
+              <tr>
+                <td>Execution Management System (EMS)</td>
+                <td>Institutional traders (buy-side and sell-side)</td>
+                <td>Real-time execution, smart order routing, algorithmic trading, transaction cost analysis</td>
+                <td>Bloomberg AIM, Fidessa, Portware</td>
+              </tr>
+              <tr>
+                <td>Proprietary Trading Systems</td>
+                <td>Market makers, HFT firms, major banks</td>
+                <td>Custom-built, co-located near exchange matching engines, latency measured in microseconds</td>
+                <td>Goldman Sachs Marquee, JPMorgan Chase &amp; Co Markets, internal quant systems</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-title">The FIX Protocol</h3>
+        <p>
+          The Financial Information eXchange (FIX) protocol is the universal messaging standard that enables different trading systems to communicate. When a BlackRock portfolio manager's OMS sends an order to a JPMorgan Chase &amp; Co execution desk, or when a broker routes an order to NASDAQ, they almost certainly use FIX messages. FIX was developed in 1992 and is now the backbone of global electronic trading.
+        </p>
+
+        <div class="formula-block" role="region" aria-label="FIX message example">
+          <span class="comment">// Simplified FIX New Order Single (Message Type D) example</span><br>
+          <span class="key">8=</span><span class="val">FIX.4.2</span>    <span class="comment">// BeginString (protocol version)</span><br>
+          <span class="key">35=</span><span class="val">D</span>       <span class="comment">// MsgType: New Order Single</span><br>
+          <span class="key">49=</span><span class="val">CLIENTFIRM</span> <span class="comment">// SenderCompID</span><br>
+          <span class="key">56=</span><span class="val">JPMORGAN</span>   <span class="comment">// TargetCompID</span><br>
+          <span class="key">55=</span><span class="val">AAPL</span>      <span class="comment">// Symbol</span><br>
+          <span class="key">54=</span><span class="val">1</span>        <span class="comment">// Side: 1=Buy</span><br>
+          <span class="key">38=</span><span class="val">500</span>      <span class="comment">// OrderQty: 500 shares</span><br>
+          <span class="key">40=</span><span class="val">2</span>        <span class="comment">// OrdType: 2=Limit</span><br>
+          <span class="key">44=</span><span class="val">153.40</span>   <span class="comment">// Price: $153.40</span><br>
+          <span class="key">59=</span><span class="val">0</span>        <span class="comment">// TimeInForce: 0=Day</span>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 15 — FAQ
+      ============================================================ -->
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <p class="section-eyebrow">Section 15</p>
+        <h2 class="section-title" id="faq-title">Frequently Asked Questions</h2>
+        <div class="section-divider"></div>
+
+        <div class="accordion" role="list" aria-label="Frequently asked questions">
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              What is the difference between a stock exchange and a brokerage?
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>A stock exchange (like NASDAQ) is the venue where trades are matched and executed. A brokerage (like Charles Schwab or the brokerage arm of JPMorgan Chase &amp; Co) is the firm that represents you as a client and sends your orders to the exchange on your behalf. You can only access an exchange directly if you are a registered member firm. Individual investors always go through a broker.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              Why does it take two days to settle a trade?
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>Historically, trades were settled in physical share certificates, which took time to physically transfer between parties. Even after digitisation, the T+2 cycle persisted because of the volume of trades requiring reconciliation and the need for clearing members to arrange funding. The industry is now migrating to T+1, and eventually T+0 (same-day) settlement may become possible for some instruments with blockchain-based infrastructure.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              What does "market hours" mean? Can I trade outside them?
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>US equity markets (NASDAQ, NYSE) are open for regular trading from 9:30 AM to 4:00 PM Eastern Time, Monday through Friday, excluding public holidays. However, pre-market trading runs from 4:00 AM to 9:30 AM, and after-hours trading runs from 4:00 PM to 8:00 PM. These extended sessions have lower liquidity and wider spreads, making them riskier for inexperienced traders.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              How does a company end up on NASDAQ?
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>A company becomes publicly listed through an Initial Public Offering (IPO). In a typical IPO, the company works with investment banks (underwriters) like Goldman Sachs or JPMorgan Chase &amp; Co to price and sell shares to institutional investors. The shares then begin trading on an exchange such as NASDAQ. NASDAQ has specific listing requirements including minimum share price, market capitalisation, shareholder equity, and corporate governance standards.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              What does it mean when a stock is "halted"?
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>A trading halt is a temporary pause in trading for a specific security. Halts can be initiated by the exchange (e.g., NASDAQ) or a regulator (the SEC). Common reasons include: a pending major announcement by the company, unusual price volatility triggering a circuit breaker, or regulatory review. Circuit breakers also apply to the overall market, with automatic pauses triggered when major indices fall by 7%, 13%, or 20% in a single day.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              What is the difference between the primary and secondary market?
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>The primary market is where new securities are created and first sold. When a company conducts an IPO or issues new shares, that happens in the primary market. The money goes directly to the company. The secondary market is where those shares are subsequently traded between investors (e.g., on NASDAQ) and the company does not receive any proceeds from these trades. When people say "the stock market," they almost always mean the secondary market.</p>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              How does BlackRock manage market impact when trading large positions?
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <p>As the world's largest asset manager (with over $10 trillion in assets under management), BlackRock executes trades at a scale that can significantly move market prices if not managed carefully. BlackRock uses sophisticated execution algorithms (TWAP, VWAP, implementation shortfall), dark pools to avoid signalling intent to the market, block trading desks for negotiated large-lot transactions, and portfolio trading to move baskets of securities simultaneously. Their proprietary risk and trading platform, Aladdin, is central to this process.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION 16 — FULL GLOSSARY
+      ============================================================ -->
+      <section class="section" id="glossary-full" aria-labelledby="glossary-full-title">
+        <p class="section-eyebrow">Section 16</p>
+        <h2 class="section-title" id="glossary-full-title">Full Glossary of Terms</h2>
+        <div class="section-divider"></div>
+        <p>A comprehensive reference of terms used throughout this guide and in the broader equity trading industry.</p>
+
+        <div class="term-grid" role="list">
+          <div class="term-card" role="listitem"><div class="term">Algorithm (Algo)</div><div class="def">An automated trading strategy that executes orders based on pre-defined rules without human intervention during execution.</div></div>
+          <div class="term-card" role="listitem"><div class="term">At-the-Market</div><div class="def">Instruction to buy or sell at the current best available price. Same as a market order.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Block Trade</div><div class="def">A large trade, typically 10,000 or more shares, often negotiated privately between institutions to avoid market impact.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Buy-Side</div><div class="def">Firms that purchase securities for their own portfolios or on behalf of clients. Includes asset managers like BlackRock, pension funds, and hedge funds.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Circuit Breaker</div><div class="def">An automatic market-wide trading pause triggered when a major index falls by a specified percentage (7%, 13%, or 20% for US markets).</div></div>
+          <div class="term-card" role="listitem"><div class="term">Custodian</div><div class="def">A financial institution that holds and safeguards client securities and cash. JPMorgan Chase &amp; Co Custody Services is one of the world's largest.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Dark Pool</div><div class="def">A private trading venue where orders are not displayed to the public before execution, used to limit market impact.</div></div>
+          <div class="term-card" role="listitem"><div class="term">DMA (Direct Market Access)</div><div class="def">A service allowing sophisticated traders to place orders directly into an exchange's order book without broker intermediation.</div></div>
+          <div class="term-card" role="listitem"><div class="term">DTCC</div><div class="def">Depository Trust and Clearing Corporation. The primary US clearinghouse and depository, processing most US securities transactions.</div></div>
+          <div class="term-card" role="listitem"><div class="term">EMS (Execution Management System)</div><div class="def">Technology used by institutional traders to manage real-time order execution across multiple venues and strategies.</div></div>
+          <div class="term-card" role="listitem"><div class="term">FIX Protocol</div><div class="def">Financial Information eXchange. The universal standard for electronic trading messages between market participants.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Float</div><div class="def">The number of shares of a company available for public trading, excluding closely held shares by insiders or large controlling shareholders.</div></div>
+          <div class="term-card" role="listitem"><div class="term">FOK (Fill or Kill)</div><div class="def">An order instruction requiring the entire order to be filled immediately, or cancelled in full. No partial fills accepted.</div></div>
+          <div class="term-card" role="listitem"><div class="term">GTC (Good Till Cancelled)</div><div class="def">An order that remains active until it is either filled or explicitly cancelled by the investor. Unlike a day order, it persists across sessions.</div></div>
+          <div class="term-card" role="listitem"><div class="term">HFT (High-Frequency Trading)</div><div class="def">A form of algorithmic trading characterised by extremely high speeds, high order-to-trade ratios, and very short holding periods, often measured in milliseconds or microseconds.</div></div>
+          <div class="term-card" role="listitem"><div class="term">IOC (Immediate or Cancel)</div><div class="def">An order that must be executed immediately (in part or in full), with any unfilled portion cancelled.</div></div>
+          <div class="term-card" role="listitem"><div class="term">IPO (Initial Public Offering)</div><div class="def">The process through which a private company offers shares to the public for the first time by listing on a stock exchange.</div></div>
+          <div class="term-card" role="listitem"><div class="term">KYC (Know Your Customer)</div><div class="def">Regulatory due diligence process requiring financial institutions to verify the identity and risk profile of clients before onboarding.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Latency</div><div class="def">The delay between sending an order and receiving confirmation. In high-frequency trading, latency is measured in microseconds.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Level 2 Data</div><div class="def">Real-time order book data showing all outstanding bids and offers at each price level, beyond just the best bid and ask.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Long Position</div><div class="def">Ownership of a security with the expectation that its price will rise. You profit when the price increases.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Margin</div><div class="def">Funds deposited with a broker or clearinghouse as collateral to cover potential losses on a position or trade obligation.</div></div>
+          <div class="term-card" role="listitem"><div class="term">MNPI</div><div class="def">Material Non-Public Information. Information about a company not available to the general public that would likely influence a trader's decision. Trading on MNPI is insider trading.</div></div>
+          <div class="term-card" role="listitem"><div class="term">OMS (Order Management System)</div><div class="def">Software used by institutional investors to manage the full lifecycle of investment orders across multiple portfolios and asset classes.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Netting</div><div class="def">The offsetting of buy and sell obligations to arrive at a single net position that requires settlement, reducing the number and size of transfers needed.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Novation</div><div class="def">The legal process by which the clearinghouse replaces the original buyer and seller as counterparties, guaranteeing trade settlement.</div></div>
+          <div class="term-card" role="listitem"><div class="term">OTC (Over the Counter)</div><div class="def">Trading conducted directly between two parties, outside of a centralised exchange, typically for large blocks or less liquid securities.</div></div>
+          <div class="term-card" role="listitem"><div class="term">P&L (Profit and Loss)</div><div class="def">A summary of the realised and unrealised gains and losses on a trading position or portfolio over a defined period.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Sell-Side</div><div class="def">Banks and broker-dealers (like JPMorgan Chase &amp; Co and Goldman Sachs) that create, promote, and execute financial products and trades for clients.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Short Selling</div><div class="def">Borrowing shares and selling them, with the obligation to buy them back later. Profitable if the price falls. Involves significant risk if the price rises.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Slippage</div><div class="def">The difference between the expected price of a trade and the actual execution price. Common with market orders in fast-moving or illiquid markets.</div></div>
+          <div class="term-card" role="listitem"><div class="term">SOR (Smart Order Router)</div><div class="def">An automated system that analyses multiple trading venues to find the best execution destination for a given order.</div></div>
+          <div class="term-card" role="listitem"><div class="term">TCA (Transaction Cost Analysis)</div><div class="def">A methodology for measuring and analysing the costs of trading, including commissions, spreads, and market impact, to improve execution quality.</div></div>
+          <div class="term-card" role="listitem"><div class="term">Tick</div><div class="def">The minimum price increment for a security. For most US equities, one tick equals $0.01.</div></div>
+          <div class="term-card" role="listitem"><div class="term">TWAP</div><div class="def">Time-Weighted Average Price. An execution algorithm that divides an order into equal parts and executes them at regular intervals over a time window.</div></div>
+          <div class="term-card" role="listitem"><div class="term">VaR (Value at Risk)</div><div class="def">A statistical measure of the potential loss in value of a portfolio over a defined period, given a confidence interval (e.g., 95% 1-day VaR).</div></div>
+          <div class="term-card" role="listitem"><div class="term">Volatility</div><div class="def">A measure of how much a security's price fluctuates over time. High volatility means larger, faster price swings, both up and down.</div></div>
+          <div class="term-card" role="listitem"><div class="term">VWAP</div><div class="def">Volume-Weighted Average Price. The average price a security has traded at throughout the day, weighted by volume. A common execution benchmark.</div></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-brand">Note:</div>
+    <p class="footer-disclaimer">
+      This document is produced for educational  purposes. It is not investment advice and does not constitute a solicitation to buy or sell any financial instrument. References to <br>
+JPMorgan Chase &amp; Co, NASDAQ, Goldman Sachs, and BlackRock are for illustrative and contextual purposes only. Always consult a qualified financial adviser before making investment decisions. Financial markets involve risk, including the possible loss of principal.
+    </p>
+    
+  </div>
+</footer>
+
+<!-- ================================================================
+     TOC SCROLL TRACKING AND PROGRESS BAR
+================================================================ -->
+<script>
+  (function() {
+    const links = document.querySelectorAll('.toc-link');
+    const sections = Array.from(links).map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+    const progressFill = document.getElementById('progressFill');
+    const mainContent = document.getElementById('mainContent');
+
+    function onScroll() {
+      const scrollY = window.scrollY + 90;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = Math.min(100, (window.scrollY / docHeight) * 100);
+      if (progressFill) progressFill.style.width = progress.toFixed(1) + '%';
+
+      let active = sections[0];
+      for (const section of sections) {
+        if (section && section.getBoundingClientRect().top + window.scrollY <= scrollY) {
+          active = section;
+        }
+      }
+      links.forEach(l => {
+        const isActive = active && l.getAttribute('href') === '#' + active.id;
+        l.classList.toggle('active', isActive);
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+
+</body>
+</html>
